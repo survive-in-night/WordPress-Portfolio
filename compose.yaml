@@ -1,0 +1,77 @@
+name: wordpress-local
+
+x-wordpress-environment: &wordpress-environment
+  WORDPRESS_DB_HOST: db
+  WORDPRESS_DB_NAME: wordpress
+  WORDPRESS_DB_USER: wordpress
+  WORDPRESS_DB_PASSWORD: ${DB_PASSWORD:?Run setup.ps1 first}
+  WORDPRESS_CONFIG_EXTRA: |
+    define('WP_ENVIRONMENT_TYPE', 'local');
+    define('WP_MEMORY_LIMIT', '512M');
+    define('WP_MAX_MEMORY_LIMIT', '512M');
+    define('FS_METHOD', 'direct');
+    define('DISALLOW_FILE_EDIT', true);
+
+x-wordpress-volumes: &wordpress-volumes
+  - wordpress:/var/www/html
+  - ./wp-content/themes:/var/www/html/wp-content/themes
+  - ./wp-content/plugins:/var/www/html/wp-content/plugins
+  - ./php-local.ini:/usr/local/etc/php/conf.d/zz-local.ini:ro
+
+services:
+  db:
+    image: mariadb:11.4
+    environment:
+      MARIADB_DATABASE: wordpress
+      MARIADB_USER: wordpress
+      MARIADB_PASSWORD: ${DB_PASSWORD:?Run setup.ps1 first}
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?Run setup.ps1 first}
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 3s
+      timeout: 5s
+      retries: 30
+    volumes:
+      - database:/var/lib/mysql
+
+  wordpress:
+    image: wordpress:php8.3-apache
+    environment: *wordpress-environment
+    ports:
+      - "127.0.0.1:8080:80"
+    volumes: *wordpress-volumes
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "php", "-r", "exit(@file_get_contents('http://127.0.0.1/wp-login.php', false, stream_context_create(['http' => ['follow_location' => 0]])) === false ? 1 : 0);"]
+      interval: 3s
+      timeout: 5s
+      retries: 30
+
+  cli:
+    image: wordpress:cli-php8.3
+    profiles: ["tools"]
+    user: "33:33"
+    working_dir: /var/www/html
+    environment:
+      <<: *wordpress-environment
+      HOME: /tmp
+    volumes: *wordpress-volumes
+    depends_on:
+      wordpress:
+        condition: service_healthy
+
+  phpmyadmin:
+    image: phpmyadmin:5.2-apache
+    environment:
+      PMA_HOST: db
+    ports:
+      - "127.0.0.1:8081:80"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  wordpress:
+  database:

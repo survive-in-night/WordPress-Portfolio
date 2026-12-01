@@ -1,0 +1,27 @@
+/*
+Theme Name: Форма
+Description: Демонстрационный лендинг независимого WordPress-разработчика
+Version: 1.0
+Requires at least: 6.6
+*/
+*{box-sizing:border-box}
+body,.editor-styles-wrapper{margin:0;color:#242321;background:#faf9f6;font-family:Inter,"Segoe UI",sans-serif}
+.shell{max-width:1280px;margin:auto;padding:0 clamp(20px,5vw,76px);line-height:1.55}
+.shell :where(p,h1,h2,h3,figure,.wp-block-group){margin-block:0}
+.shell a{color:inherit;text-underline-offset:.25em}
+.shell a:focus-visible{outline:3px solid #6c36dc;outline-offset:4px}
+.mast{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #c9c6c1;padding:20px 0}
+.mast strong{font:700 32px Georgia,serif;letter-spacing:-.07em}.mast span{color:#6639d5;margin-left:4px}.mast a{text-decoration:none}.mast a:hover,.source:hover{text-decoration:underline}
+.hero,.spread{display:grid;grid-template-columns:1.2fr 1fr;gap:6%;align-items:center;padding:56px 0}
+.eyebrow{font-size:.87rem;font-weight:650;letter-spacing:.04em;color:#604197}
+.shell h1,.shell h2{font-family:Georgia,"Times New Roman",serif;font-weight:400;line-height:1.03;letter-spacing:-.055em;text-wrap:balance}
+.shell h1{font-size:clamp(2.7rem,5.25vw,5.4rem);margin:.35em 0}.shell h1 em{color:#6331ca}
+.intro>p:not(.eyebrow){max-width:480px}.intro>p:last-child{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-top:24px}
+.action{display:inline-block;background:#28242f;color:white!important;border-radius:6px;padding:13px 20px;text-decoration:none}.action:hover{background:#5831aa}
+.poster{position:relative;isolation:isolate;overflow:hidden;display:grid;place-items:center;min-height:410px;border-radius:12px;background:repeating-linear-gradient(90deg,transparent 0 39px,#ffffff40 40px),repeating-linear-gradient(0deg,#e1d8f6 0 39px,#f2ecfc 40px)}
+.ribbon{position:absolute;width:135%;height:100px;transform:rotate(-32deg);background:linear-gradient(180deg,#462096,#9c77ed 60%,#6335bf);box-shadow:0 12px 30px #56398833}
+.phone{z-index:1;width:198px;height:316px;overflow:hidden;background:#faf9f6;border:6px solid #262329;border-radius:20px;transform:rotate(7deg);box-shadow:16px 19px 30px #31234544}.phone img{width:100%;height:auto;display:block}
+.results,.study,.closing{padding:48px 0;border-top:1px solid #c9c6c1}.shell h2{font-size:clamp(2.25rem,4vw,4rem)}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin-top:32px!important}
+.shell h3{font-size:1.22rem;line-height:1.25;margin-bottom:8px}.card{border-left:3px solid #9373cc;padding-left:16px}.study .eyebrow{margin-bottom:14px}.spread{padding:32px 0 0;grid-template-columns:1fr 1.2fr}.spread img{width:100%;height:auto;border:1px solid #cec7dd;border-radius:8px}.notes h3:not(:first-child){margin-top:22px}.closing p{margin-top:14px}
+@media(max-width:760px){.hero,.spread,.cards{grid-template-columns:1fr;gap:28px}.hero{padding:36px 0}.poster{min-height:330px}.phone{height:265px;width:165px}.cards{gap:20px}.mast{padding:12px 0}.shell h1{overflow-wrap:break-word}.closing,.results,.study{padding:32px 0}}
+
