@@ -1,0 +1,143 @@
+<!-- wp:group {"className":"portfolio"} -->
+<div class="wp-block-group portfolio"><!-- wp:group {"className":"pf-nav"} -->
+<div class="wp-block-group pf-nav"><!-- wp:paragraph -->
+<p><a href="https://github.com/survive-in-night">survive-in-night</a></p>
+<!-- /wp:paragraph --><!-- wp:paragraph -->
+<p><a href="#projects">Работы</a>　<a href="#contact">Связаться</a></p>
+<!-- /wp:paragraph --><!-- wp:buttons -->
+<div class="wp-block-buttons"><!-- wp:button {"tagName":"button","className":"pf-motion-control"} -->
+<div class="wp-block-button pf-motion-control"><button type="button" class="wp-block-button__link wp-element-button">Анимация</button></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons --></div>
+<!-- /wp:group --><!-- wp:group {"className":"pf-hero"} -->
+<div class="wp-block-group pf-hero"><!-- wp:paragraph {"className":"pf-meta"} -->
+<p class="pf-meta">Независимый разработчик</p>
+<!-- /wp:paragraph --><!-- wp:heading {"level":1} -->
+<h1 class="wp-block-heading">Сайты и сервисы.<br><em>Код для устройств.</em></h1>
+<!-- /wp:heading --><!-- wp:paragraph {"className":"pf-intro"} -->
+<p class="pf-intro">Разрабатываю на Python и WordPress, пишу драйверы на C и C++. Ниже — путь от выдачи фотографий клиенту до пикселя на экране микроконтроллера.</p>
+<!-- /wp:paragraph --><!-- wp:paragraph {"className":"pf-cta"} -->
+<p class="pf-cta"><a href="#projects">Смотреть работы</a></p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group --><!-- wp:group {"className":"pf-gallery","anchor":"projects"} -->
+<div id="projects" class="wp-block-group pf-gallery"><!-- wp:paragraph {"className":"pf-meta"} -->
+<p class="pf-meta">Python　/　Веб-приложение</p>
+<!-- /wp:paragraph --><!-- wp:heading {"level":2} -->
+<h2 class="wp-block-heading">Stillframe</h2>
+<!-- /wp:heading --><!-- wp:group {"className":"pf-split"} -->
+<div class="wp-block-group pf-split"><!-- wp:image {"sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="{{theme}}/assets/stillframe.jpg" alt="Интерфейс демогалереи Stillframe «Этюды из бумаги»"/></figure>
+<!-- /wp:image --><!-- wp:group {"className":"pf-copy"} -->
+<div class="wp-block-group pf-copy"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">От съёмки до отбора</h3>
+<!-- /wp:heading --><!-- wp:paragraph -->
+<p>Фотограф собирает приватную галерею в визуальном редакторе. Клиент открывает её на телефоне, отмечает кадры и скачивает архив.</p>
+<!-- /wp:paragraph --><!-- wp:paragraph -->
+<p>Сервис разворачивается на собственном сервере. ZIP передаётся потоком.</p>
+<!-- /wp:paragraph --><!-- wp:paragraph -->
+<p><a href="https://github.com/survive-in-night/stillframe">Исходники Stillframe</a></p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group --><!-- wp:group {"className":"pf-sequence"} -->
+<div class="wp-block-group pf-sequence"><!-- wp:group {"className":"case-note edit"} -->
+<div class="wp-block-group case-note edit"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Как фотограф видит съёмку</h3>
+<!-- /wp:heading --><!-- wp:paragraph -->
+<p>В Stillframe фотограф загружает JPEG или PNG, выбирает обложку и раскладывает снимки мозаикой. Пропорции плиток и кадрирование мобильной обложки совпадают в редакторе и опубликованной галерее.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group --><!-- wp:group {"className":"case-note select"} -->
+<div class="wp-block-group case-note select"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Как клиент выбирает кадры</h3>
+<!-- /wp:heading --><!-- wp:paragraph -->
+<p>По приватной ссылке можно открыть съёмку без регистрации. На телефоне долгое касание включает отбор. Клиент решает, что забрать: один оригинал, свою подборку или всю съёмку.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group --><!-- wp:group {"className":"case-note export"} -->
+<div class="wp-block-group case-note export"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Что происходит при повторной загрузке</h3>
+<!-- /wp:heading --><!-- wp:paragraph -->
+<p>Идентичный файл пропускается. Если фотограф экспортировал заново те же пиксели, сервис обновляет оригинал на месте. Спорные совпадения попадают в редактор на ручное сравнение.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group --><!-- wp:group {"className":"pf-hardware"} -->
+<div class="wp-block-group pf-hardware"><!-- wp:paragraph {"className":"pf-meta"} -->
+<p class="pf-meta">C++　/　CMSIS　/　SPI</p>
+<!-- /wp:paragraph --><!-- wp:heading {"level":2} -->
+<h2 class="wp-block-heading">Два пути сигнала</h2>
+<!-- /wp:heading --><!-- wp:paragraph -->
+<p>У дисплея и сенсора отдельные драйверы. Выберите канал, чтобы проследить его на схеме.</p>
+<!-- /wp:paragraph --><!-- wp:shortcode -->
+[forma_channels]
+<!-- /wp:shortcode --><!-- wp:group {"className":"pf-pair"} -->
+<div class="wp-block-group pf-pair"><!-- wp:group {"className":"pf-copy"} -->
+<div class="wp-block-group pf-copy"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Вывод изображения</h3>
+<!-- /wp:heading --><!-- wp:paragraph -->
+<p>Драйвер ILI9488 передаёт пиксели на дисплей через SPI с DMA.</p>
+<!-- /wp:paragraph --><!-- wp:paragraph -->
+<p><a href="https://github.com/survive-in-night/ILI9488-STM32F4">Код драйвера дисплея</a></p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group --><!-- wp:group {"className":"pf-copy"} -->
+<div class="wp-block-group pf-copy"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Ввод касанием</h3>
+<!-- /wp:heading --><!-- wp:paragraph -->
+<p>Драйвер XPT2046 читает координаты касания по отдельной шине SPI.</p>
+<!-- /wp:paragraph --><!-- wp:paragraph -->
+<p><a href="https://github.com/survive-in-night/XPT2046-STM32F4">Код драйвера сенсора</a></p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group --><!-- wp:group {"className":"pf-detail"} -->
+<div class="wp-block-group pf-detail"><!-- wp:group {"className":"case-note pixels"} -->
+<div class="wp-block-group case-note pixels"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Как цвет попадает на дисплей</h3>
+<!-- /wp:heading --><!-- wp:paragraph -->
+<p>Приложение передаёт цвет в RGB565. Драйвер преобразует его в RGB666 и отправляет пиксели пакетами через DMA. Для заливки области не приходится держать в памяти кадровый буфер всего дисплея 320 × 480.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group --><!-- wp:group {"className":"case-note coords"} -->
+<div class="wp-block-group case-note coords"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Как касание становится координатой</h3>
+<!-- /wp:heading --><!-- wp:paragraph -->
+<p>Контроллер XPT2046 отдаёт 12-битные показания. Чтобы перевести их в координаты экрана, драйвер поддерживает калибровку по диапазону или трём точкам. Сигнал PENIRQ позволяет определить момент касания.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group --><!-- wp:group {"className":"pf-board"} -->
+<div class="wp-block-group pf-board"><!-- wp:paragraph {"className":"pf-meta"} -->
+<p class="pf-meta">C　/　Демонстрация на плате</p>
+<!-- /wp:paragraph --><!-- wp:heading {"level":2} -->
+<h2 class="wp-block-heading">Один экран. Два драйвера.</h2>
+<!-- /wp:heading --><!-- wp:paragraph -->
+<p>На STM32F407VGT6 демо рисует сетку и цветовую шкалу. При касании перекрестие следует за пальцем.</p>
+<!-- /wp:paragraph --><!-- wp:image {"sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="{{theme}}/assets/wiring.svg" alt="Схема подключения дисплея ILI9488 и сенсора XPT2046 к STM32F407"/></figure>
+<!-- /wp:image --><!-- wp:paragraph -->
+<p><a href="https://github.com/survive-in-night/ILI9488-XPT2046-STM32F407-Demo">Схема, сборка и демонстрационный код</a></p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group --><!-- wp:group {"className":"pf-end"} -->
+<div class="wp-block-group pf-end"><!-- wp:paragraph {"className":"pf-meta"} -->
+<p class="pf-meta">WordPress　/　Об этом сайте</p>
+<!-- /wp:paragraph --><!-- wp:heading {"level":2} -->
+<h2 class="wp-block-heading">Типографика в коде</h2>
+<!-- /wp:heading --><!-- wp:paragraph -->
+<p>Заголовок первого экрана — обычный блок WordPress. Слова поднимаются из-за края строки, а буквы постепенно выравниваются по базовой линии. Обе можно переписать в редакторе.</p>
+<!-- /wp:paragraph --><!-- wp:paragraph -->
+<p><a href="{{source}}">Исходники темы</a></p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group --><!-- wp:group {"className":"pf-offer"} -->
+<div class="wp-block-group pf-offer"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">С чем ко мне обратиться</h3>
+<!-- /wp:heading --><!-- wp:paragraph -->
+<p>Если нужен сайт, пришлите материалы и расскажите, что посетитель должен сделать на странице. Для сервиса полезен пример одного рабочего сценария: кто загружает данные, кто их получает и в каком виде.</p>
+<!-- /wp:paragraph --><!-- wp:paragraph -->
+<p>Для задачи с микроконтроллером начнём с модели платы, периферии и ожидаемого поведения. Так можно сразу обсудить интерфейс, ограничения памяти и способ проверить результат на устройстве.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group --><!-- wp:group {"className":"pf-footer","anchor":"contact"} -->
+<div id="contact" class="wp-block-group pf-footer"><!-- wp:heading {"level":2} -->
+<h2 class="wp-block-heading">Есть задача?</h2>
+<!-- /wp:heading --><!-- wp:paragraph -->
+<p>Ответьте на мой отклик — обсудим сайт, сервис или устройство.</p>
+<!-- /wp:paragraph --><!-- wp:paragraph -->
+<p><a href="https://github.com/survive-in-night">GitHub · survive-in-night</a></p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->

@@ -71,3 +71,53 @@ if (layers) {
     buttons.forEach((b,i) => b.onclick = () => select(i));
     select(0);
 }
+
+const edition = document.querySelector('.edition:has(.cover)');
+if (edition && !reduced.matches) {
+    const heading = edition.querySelector('h1');
+    const fragment = document.createDocumentFragment();
+    let line;
+    let index = 0;
+    for (const node of Array.from(heading.childNodes)) {
+        if (node.nodeName === 'BR') {
+            line = null;
+            continue;
+        }
+        if (!line) {
+            const mask = document.createElement('span');
+            mask.className = 'motion-line';
+            mask.style.setProperty('--line', index++);
+            line = document.createElement('span');
+            mask.append(line);
+            fragment.append(mask);
+        }
+        line.append(node);
+    }
+    heading.replaceChildren(fragment);
+    edition.classList.add('playing');
+    const observer = new IntersectionObserver(entries => {
+        for (const entry of entries) {
+            if (!entry.isIntersecting) continue;
+            entry.target.classList.add('arrived');
+            observer.unobserve(entry.target);
+        }
+    }, {threshold:.16});
+    edition.querySelectorAll('.chapter-title,.stage,.meter,.press,.colophon').forEach(el => observer.observe(el));
+    const cover = edition.querySelector('.cover');
+    let waiting = false;
+    function progress() {
+        const bounds = cover.getBoundingClientRect();
+        edition.style.setProperty('--progress', Math.min(1,Math.max(0,-bounds.top / bounds.height)));
+        if (edition.classList.contains('afisha')) {
+            const distance = Math.min(115, bounds.height * .15);
+            const phase = Math.max(0, Math.min(1, (bounds.bottom - innerHeight * .42) / (innerHeight * .5)));
+            edition.style.setProperty('--handoff', (-distance * phase) + 'px');
+        }
+        waiting = false;
+    }
+    window.addEventListener('scroll', () => {
+        if (!waiting) requestAnimationFrame(progress);
+        waiting = true;
+    }, {passive:true});
+    progress();
+}

@@ -20,7 +20,7 @@ add_shortcode( 'forma_study', function ( $attrs ) {
             } ?></svg><small>Перемещайте указатель по сигналу</small></div>
         <?php break;
         case 'journal-art': ?>
-            <div class="folio" aria-hidden="true"><span>Этюд о пропорциях</span><i>F</i><b>f.</b><small>ФОРМА &nbsp; / &nbsp; ТИПОГРАФИКА</small></div>
+            <div class="folio" aria-hidden="true"><span>Из записной книжки</span><i>а</i><b>а.</b><small>ФОРМА &nbsp; / &nbsp; ТИПОГРАФИКА</small></div>
         <?php break;
         case 'afisha': ?>
             <div class="press"><div class="proof"><strong>Свободная<br>форма</strong><i aria-hidden="true">✳</i></div><label class="control" hidden>Ширина плаката <input type="range" min="45" max="100" value="100"><output></output></label></div>

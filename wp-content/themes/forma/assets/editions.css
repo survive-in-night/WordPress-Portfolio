@@ -9,3 +9,43 @@
 @media(max-width:760px){.edition .cover,.edition .chapter,.editions{grid-template-columns:1fr;gap:26px}.cover,.chapter{padding:32px 0}.print-word{font-size:19vw}.folio b,.folio i{font-size:40vw}.colophon{display:grid}.specimen{padding:12px}.edition-head{padding:12px 0}.scope-label{gap:12px}}
 @media(prefers-reduced-motion:reduce){.edition *{animation:none!important;transition:none!important}}
 .proof{position:relative}.drag-edge{position:absolute;inset:0 -1px 0 auto;width:18px;cursor:ew-resize;touch-action:none;display:grid;place-items:center}.drag-edge::after{content:"";height:30px;width:4px;border-inline:1px solid currentColor}
+
+/* Motion editions */
+.edition .cover{position:relative;min-height:min(78svh,850px);padding-block:clamp(38px,5vw,86px)}
+.edition .lead{position:relative;z-index:1;min-width:0}
+.motion-line{display:block;overflow:clip;line-height:1.10;padding:.045em .04em .07em;margin:-.045em -.04em -.07em}
+.motion-line>span{display:block}
+.afisha .cover{display:block;background:repeating-linear-gradient(90deg,transparent 0 calc(25% - 1px),#62472b22 calc(25% - 1px) 25%)}
+.afisha .cover:after{content:"";position:absolute;top:14%;right:2%;width:clamp(80px,19vw,300px);aspect-ratio:1;border-radius:50%;background:repeating-conic-gradient(var(--accent) 0deg 5deg,transparent 5deg 10deg);mask-image:radial-gradient(circle,transparent 0 24%,black 24.5%);transform:rotate(calc(var(--progress,0)*90deg));pointer-events:none}
+.afisha .cover h1{position:relative;color:#242017;font-size:clamp(3rem,8.4vw,9rem);line-height:1.06;letter-spacing:-.08em;margin:.2em 0;max-width:83%}
+.afisha .motion-line:nth-child(2){padding-left:6vw}.afisha .motion-line:last-child{color:#bd3019}
+.afisha .chapter{background:#bd3019;color:#fff4db;margin-inline:-5vw;padding-inline:5vw}.afisha .chapter-title h2{text-transform:uppercase;max-width:7ch}.afisha .press{color:#242017}.afisha .jump,.lab .jump{border-radius:0}
+.lab .cover{display:block;isolation:isolate;min-height:min(81svh,830px);padding-bottom:5rem}
+.lab .cover h1{font-size:clamp(2.6rem,6.45vw,7.2rem);line-height:1.03;color:#e3eddf;font-weight:450}
+.lab .motion-line:last-child{color:#c3ff80}.lab .cover .scope{position:absolute;z-index:-1;right:-3%;width:49%;bottom:4%;border:0;background-color:transparent}.lab .scope-label{border-top:1px solid #72896c;padding-top:8px}.lab .cover:after{position:absolute;content:"";top:18%;left:0;right:0;height:2px;background:#c3ff80;transform-origin:left;opacity:0}
+.lab .chapter{position:relative}.lab .chapter:before{content:"";position:absolute;top:0;width:100%;height:2px;background:#c3ff80;transform-origin:left;transform:scaleX(var(--progress,1))}
+.lab .scope polyline{transform-box:view-box;transform-origin:center;transform:scaleY(calc(1 - var(--progress,0)*.91))}
+.journal .cover{grid-template-columns:1.25fr .75fr;background:linear-gradient(90deg,transparent 60%,#c9bba638 60.2%,transparent 61.2%);border-bottom:3px double #887862}.journal .lead h1{font-size:clamp(3.1rem,7.3vw,8.6rem);line-height:1.08}.journal .cover .folio{transform:rotate(3deg);border:8px solid #f7eedc;aspect-ratio:.86}.journal .folio i,.journal .folio b{top:14%;font-size:clamp(7rem,15vw,19rem)}.journal .chapter{align-items:start}.journal .chapter-title{position:sticky;top:10vh}.stage{padding:1.8rem 0;border-top:1px solid #9c8a77}.stage h3{margin:0 0 .4rem;font:italic 2.4rem Georgia}.stage:after{display:grid;align-items:center;margin-top:1.4rem;min-height:145px;padding:20px;box-sizing:border-box}.step-0:after{content:"как я собираю страницу";font:italic 1.5rem Georgia;color:#554b42;background:repeating-linear-gradient(#ece2cf 0 23px,#b8aa94 24px)}.step-1:after{content:"Как я собираю";font:italic 2.3rem Georgia;background:repeating-linear-gradient(90deg,#e1cfc2 0 calc(16.66% - 2px),#a26758 calc(16.66% - 2px) 16.66%)}.step-2:after{content:"";aspect-ratio:1.6;background:#e9dfca url(journal.png) center top / cover no-repeat}
+@media(min-width:761px){.afisha .chapter-title{transform:translateY(calc((1 - var(--progress,1))*-35px))}}
+@media(max-width:760px){.edition .cover{min-height:0;padding:38px 0}.lab .cover .scope{position:relative;width:100%;right:auto;margin-top:22px}.lab .scope svg{max-height:215px}.afisha .cover h1{font-size:clamp(2.2rem,10vw,5rem);max-width:100%}.afisha .cover:after{top:9%;width:15vw}.afisha .dek{max-width:31ch}.journal .chapter-title{position:static}.journal .cover .folio{width:63%;margin-left:auto;aspect-ratio:1.45}.journal .folio i,.journal .folio b{font-size:20vw}.lab .cover h1{font-size:clamp(2.3rem,8.2vw,4rem)}}
+@media(prefers-reduced-motion:no-preference){
+ .playing .motion-line>span{animation:rise-line .76s cubic-bezier(.16,.78,.22,1) both;animation-delay:calc(var(--line)*.14s)}
+ .afisha.playing .motion-line:nth-child(2)>span{animation-name:slide-type}
+ .afisha.playing .motion-line:last-child>span,.lab.playing .motion-line>span{animation-name:print-wipe}
+ .playing .lead .dek,.playing .lead .jump{animation:rise-intro .52s .62s both}
+ .lab.playing .cover:after{animation:scan 1.15s ease-out both}
+ .lab.playing .scope svg{animation:signal-entry 1.7s ease-out both}
+ .lab.playing .scope polyline{animation:oscillate 4s ease-in-out infinite alternate}
+ .arrived{animation:rise-intro .7s ease-out both}
+}
+@keyframes rise-line{from{transform:translateY(112%)}}
+@keyframes slide-type{from{transform:translateX(-104%)}}
+@keyframes print-wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@keyframes rise-intro{from{opacity:0;transform:translateY(24px)}}
+@keyframes scan{0%{opacity:1;transform:translateY(0) scaleX(0)}55%{opacity:1;transform:translateY(35px) scaleX(1)}100%{opacity:0;transform:translateY(130px) scaleX(1)}}
+@keyframes signal-entry{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@keyframes oscillate{from{translate:0 -1%}to{translate:0 1.8%}}
+
+@media(max-width:760px){.journal .cover{grid-template-columns:1fr;background:none}.journal .cover .folio{width:72%}.lab .cover .scope small{display:block}}
+@media(min-width:761px){.lab .cover .scope{width:42%}.lab .scope-label{margin-left:20%}}
+@media(prefers-reduced-motion:no-preference){.afisha.playing .chapter-title{transform:none}.afisha.playing .chapter-title h2{transform:translateY(var(--handoff,0px));position:relative;z-index:2}}

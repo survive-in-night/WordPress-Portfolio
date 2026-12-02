@@ -3,3 +3,9 @@
 wp-content/plugins/*
 wp-content/themes/*
 !wp-content/themes/forma/
+.env.*
+!.env.example
+wp-content/uploads/
+wp-content/cache/
+*.sql
+*.sql.gz
