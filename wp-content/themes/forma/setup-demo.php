@@ -75,3 +75,14 @@ if ( ! get_option( 'permalink_structure' ) ) {
     flush_rewrite_rules();
 }
 
+
+if ( ! get_option( 'site_icon' ) ) {
+    $icon_id = WP_CLI::runcommand(
+        'media import ' . escapeshellarg( __DIR__ . '/assets/site-icon.png' ) . ' --title=Forma --porcelain',
+        array( 'return' => true, 'launch' => false )
+    );
+    if ( ! wp_attachment_is_image( (int) $icon_id ) ) {
+        WP_CLI::error( 'Failed to import the portfolio site icon.' );
+    }
+    update_option( 'site_icon', (int) $icon_id );
+}
